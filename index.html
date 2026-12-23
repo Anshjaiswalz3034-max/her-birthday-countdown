@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171322">
+<title>A Little Countdown for You ♡</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
+    font-family:Georgia,'Times New Roman',serif;color:#fff8f3;
+    background:radial-gradient(circle at 20% 15%,#57415e 0,transparent 35%),
+               radial-gradient(circle at 85% 80%,#49334e 0,transparent 34%),#171322}
+  .card{width:min(100%,470px);padding:34px 22px 30px;text-align:center;
+    border:1px solid rgba(255,255,255,.16);border-radius:28px;
+    background:rgba(255,255,255,.075);box-shadow:0 24px 70px #08061080;backdrop-filter:blur(12px)}
+  .eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e9bfd2}
+  h1{font-size:clamp(32px,9vw,46px);font-weight:normal;line-height:1.08;margin:18px 0 10px}
+  .sub{font:14px Arial,sans-serif;color:#dfd1dd;line-height:1.6;margin:0 auto 28px;max-width:310px}
+  .timer{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .unit{padding:16px 3px 13px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff18}
+  .num{font:clamp(25px,7vw,34px) Arial,sans-serif;font-weight:300;font-variant-numeric:tabular-nums}
+  .label{font:9px Arial,sans-serif;letter-spacing:1.5px;color:#d9c6d5;margin-top:8px}
+  .date{font:13px Arial,sans-serif;color:#edc8d8;margin:25px 0 0}
+  .heart{font-size:20px;margin-top:22px;color:#f3b6cd}
+  .footer{font:10px Arial,sans-serif;color:#b9aab9;margin-top:17px;letter-spacing:1px}
+  @media(max-width:360px){.card{padding:28px 14px}.timer{gap:5px}.unit{padding:13px 1px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="eyebrow">A little something for you</div>
+  <h1>Your special day<br>is getting closer ♡</h1>
+  <p class="sub">Some days are worth waiting for… and yours is one of them.</p>
+  <section class="timer" aria-label="Birthday countdown">
+    <div class="unit"><div class="num" id="days">00</div><div class="label">DAYS</div></div>
+    <div class="unit"><div class="num" id="hours">00</div><div class="label">HOURS</div></div>
+    <div class="unit"><div class="num" id="minutes">00</div><div class="label">MINUTES</div></div>
+    <div class="unit"><div class="num" id="seconds">00</div><div class="label">SECONDS</div></div>
+  </section>
+  <div class="date">04 JANUARY 2027 · 12:00 AM</div>
+  <div class="heart">♡</div>
+  <div class="footer">COUNTING DOWN TO YOUR DAY</div>
+</main>
+<script>
+const target = new Date('2027-01-04T00:00:00+05:30').getTime();
+const ids = ['days','hours','minutes','seconds'];
+function update(){
+  let diff = Math.max(0,target-Date.now());
+  const values = [
+    Math.floor(diff/86400000),
+    Math.floor(diff/3600000)%24,
+    Math.floor(diff/60000)%60,
+    Math.floor(diff/1000)%60
+  ];
+  ids.forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));
+  if(diff===0) document.querySelector('h1').innerHTML='It’s your day!<br>Happy Birthday ♡';
+}
+update(); setInterval(update,1000);
+</script>
+</body>
+</html>
